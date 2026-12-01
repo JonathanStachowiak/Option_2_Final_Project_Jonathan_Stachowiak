@@ -30,7 +30,6 @@ review_record_count,float64,Number of reviews attached to the order,order_review
 review_score_mean,float64,Average review score for the order ranging from 1 to 5,order_reviews table,Mean of review_score per order,Post-purchase (leakage). Missing for orders without reviews.
 review_comment_present,float64,Whether any review included a written comment,order_reviews table,Flag created from the comment field,Post-purchase (leakage). Comment text was not carried into the ABT.
 purchase_month,int32,Month of purchase,orders table,Extracted from order_purchase_timestamp,Known at purchase. None identified.
-purchase_dayofweek,int32,Day of week of purchase,orders table,Extracted from order_purchase_timestamp,Known at purchase. None identified.
 promised_delivery_days,int64,Days between purchase and the promised delivery date,orders table,Estimated delivery date minus purchase timestamp,Known at purchase. None identified.
 delivery_days,float64,Days between purchase and actual delivery,orders table,Delivered date minus purchase timestamp,Post-purchase (leakage). Missing for undelivered orders.
 delivered_late,Int64,"1 if delivered after the promised date, 0 if on time",orders table,Delivered date compared with estimated date,"Target; defined only for delivered orders (24,222 rows). Do not use as a predictor."
@@ -41,4 +40,4 @@ seller_customer_distance_max_km,float64,Largest seller-to-customer distance in t
 cross_state_shipment,float64,1 if any seller is in a different state than the customer and 0 if in it does not differ,"order_items, sellers, and customers tables",Compared seller state with customer state,Known at purchase. None identified.
 problem_order,int32,"Target, 1 if late or canceled/unavailable, 0 if anything else",orders table,Derived from delivered_late and order_status_grouped,Missing for 457 unresolved orders. Do not use as a predictor.
 distance_band,category,"Distance group- 0-100, 100-500, 500-1000, 1000-2000, 2000+ km",Created in this notebook,Binned from seller_customer_distance_mean_km,Known at purchase. Missing where distance is missing.
-purchase_day_of_week,category,Day of the week when the order was placed,orders table (order_purchase_timestamp),Extracted the weekday name from order_purchase_timestamp,Known at purchase. Monday is the reference category when creating dummy variables. No concerns identified
+purchase_day_of_week,category,Day of the week when the order was placed labled as text (ex. Monday),orders table (order_purchase_timestamp),Extracted the weekday name from order_purchase_timestamp,Known at purchase. Monday is the reference category when creating dummy variables.

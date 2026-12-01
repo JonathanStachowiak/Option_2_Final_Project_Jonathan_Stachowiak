@@ -1,0 +1,4 @@
+model,dataset,accuracy,precision,recall,flag_rate,false_alarms,missed_problem_orders
+Baseline: always no fulfillment problem,test,0.8922,0.0,0.0,0.0,0,539
+Log Model: logistic regression,test,0.7688,0.22626441881100265,0.47309833024118736,0.2254,872,284
+Tree Model: decision tree,test,0.775,0.20223577235772358,0.3692022263450835,0.1968,785,340
